@@ -2,6 +2,10 @@
 
 [![CI](https://github.com/abhaygarodi/EmployeeHub/actions/workflows/ci.yml/badge.svg)](https://github.com/abhaygarodi/EmployeeHub/actions/workflows/ci.yml)
 
+**Live demo: [abhay-employeehub.onrender.com](https://abhay-employeehub.onrender.com)** · [API docs (Swagger)](https://abhay-employeehub.onrender.com/swagger)
+
+> Hosted on Render's free plan. After a quiet spell, the first visit can take about a minute while the server wakes up. The demo data resets whenever the server restarts.
+
 An employee management web app and REST API built with **ASP.NET Core 9 MVC**, **Razor Pages** and **Entity Framework Core 9**.
 It has a server-rendered UI for HR staff and a documented JSON API for other systems. Both sit on one tested service layer.
 
@@ -47,11 +51,11 @@ The UI uses both ASP.NET Core UI patterns on purpose: **Departments** is classic
 | Razor Pages: Post/Redirect/Get, TempData messages, shared form partial, tag helpers | [`Pages/Employees/`](src/EmployeeHub.Web/Pages/Employees) |
 | Controller unit tests with **Moq** | [`DepartmentsControllerTests.cs`](tests/EmployeeHub.Tests/Controllers/DepartmentsControllerTests.cs) |
 | Unit tests and integration tests (`WebApplicationFactory`) | [`tests/`](tests/EmployeeHub.Tests) |
-| CI pipeline and container image | [`.github/workflows/ci.yml`](.github/workflows/ci.yml), [`Dockerfile`](Dockerfile) |
+| CI pipeline, container image and cloud deployment | [`.github/workflows/ci.yml`](.github/workflows/ci.yml), [`Dockerfile`](Dockerfile), [`render.yaml`](render.yaml) |
 
 ## Tech stack
 
-C# 13 · .NET 9 · ASP.NET Core MVC, Razor Pages and Web API · Entity Framework Core 9 · SQLite · Swashbuckle (OpenAPI) · Bootstrap 5 · jQuery Validation · xUnit · Moq · GitHub Actions · Docker
+C# 13 · .NET 9 · ASP.NET Core MVC, Razor Pages and Web API · Entity Framework Core 9 · SQLite · Swashbuckle (OpenAPI) · Bootstrap 5 · jQuery Validation · xUnit · Moq · GitHub Actions · Docker · Render
 
 ## Getting started
 
@@ -79,6 +83,14 @@ docker run -p 8080:8080 employeehub
 ```
 
 Then open http://localhost:8080.
+
+## Deployment
+
+The live demo runs on [Render](https://render.com), defined in [`render.yaml`](render.yaml) (a Render Blueprint):
+
+- Render builds the [`Dockerfile`](Dockerfile): a multi-stage build with the .NET SDK, running as a non-root user on the ASP.NET runtime image.
+- Every push to `main` redeploys automatically. Render waits for `/health` to report healthy before switching traffic to the new version.
+- Render terminates HTTPS at its proxy, so `ASPNETCORE_FORWARDEDHEADERS_ENABLED` is turned on in `render.yaml` only. The app then sees the original `https` scheme (HSTS works) and the visitor's real IP (the rate limiter uses it). It isn't set in the Dockerfile, because trusting those headers is only safe behind a proxy.
 
 ## REST API
 
