@@ -1,0 +1,21 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# Creates one free Docker web service from this repository's Dockerfile.
+services:
+  - type: web
+    name: abhay-employeehub
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      # The container listens on 8080 (the .NET image default); tell Render to route there.
+      - key: PORT
+        value: "8080"
+      # Render terminates HTTPS at its proxy. Trust its X-Forwarded-For / X-Forwarded-Proto headers,
+      # so the app sees the real scheme (https) and the visitor's IP (used by the rate limiter).
+      - key: ASPNETCORE_FORWARDEDHEADERS_ENABLED
+        value: "true"
