@@ -1,0 +1,24 @@
+@model HeadcountWidgetModel
+
+<div class="card h-100">
+    <div class="card-header bg-white fw-semibold">@Model.Title</div>
+    <div class="card-body">
+        @foreach (var department in Model.Departments)
+        {
+            <div class="mb-3">
+                <div class="d-flex justify-content-between small mb-1">
+                    <a asp-controller="Departments" asp-action="Details" asp-route-id="@department.DepartmentId">@department.DepartmentName</a>
+                    <span class="fw-semibold">@department.ActiveEmployees</span>
+                </div>
+                <div class="progress" role="progressbar" aria-label="@department.DepartmentName headcount"
+                     aria-valuenow="@department.ActiveEmployees" aria-valuemin="0" aria-valuemax="@Model.Largest">
+                    <div class="progress-bar" style="width: @Model.WidthPercent(department)%"></div>
+                </div>
+            </div>
+        }
+        @if (Model.Departments.Count == 0)
+        {
+            <p class="text-muted mb-0">No departments yet.</p>
+        }
+    </div>
+</div>

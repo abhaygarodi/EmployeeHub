@@ -1,0 +1,64 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - EmployeeHub</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/EmployeeHub.Web.styles.css" asp-append-version="true" />
+</head>
+@{
+    // MVC requests carry a "controller" route value; Razor Pages requests carry "page".
+    var routeValues = ViewContext.RouteData.Values;
+    var current = routeValues["controller"] is string controller
+        ? "/" + controller
+        : routeValues["page"]?.ToString() ?? string.Empty;
+    string NavClass(string section) =>
+        (section == "/Index" ? current == section : current.StartsWith(section, StringComparison.OrdinalIgnoreCase))
+            ? "nav-link active" : "nav-link";
+}
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-dark bg-dark mb-4">
+            <div class="container">
+                <a class="navbar-brand fw-semibold" asp-page="/Index">EmployeeHub</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item"><a class="@NavClass("/Index")" asp-page="/Index">Dashboard</a></li>
+                        <li class="nav-item"><a class="@NavClass("/Employees")" asp-page="/Employees/Index">Employees</a></li>
+                        <li class="nav-item"><a class="@NavClass("/Departments")" asp-controller="Departments" asp-action="Index">Departments</a></li>
+                    </ul>
+                    <ul class="navbar-nav">
+                        <li class="nav-item"><a class="nav-link" href="/swagger">API docs</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            <partial name="_StatusMessage" />
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            EmployeeHub &middot; ASP.NET Core 9 MVC &amp; Razor Pages, EF Core 9 &middot;
+            <a href="/swagger">REST API</a> &middot; <a href="/health">Health</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

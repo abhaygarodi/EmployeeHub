@@ -1,0 +1,33 @@
+@model DepartmentDto
+@{
+    ViewData["Title"] = $"Delete {Model.Name}";
+    var canDelete = Model.EmployeeCount == 0;
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-action="Index">Departments</a></li>
+        <li class="breadcrumb-item"><a asp-action="Details" asp-route-id="@Model.Id">@Model.Name</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Delete</li>
+    </ol>
+</nav>
+
+<div class="card border-danger">
+    <div class="card-body">
+        <h1 class="h4">Delete @Model.Name?</h1>
+        @if (canDelete)
+        {
+            <p class="text-muted">This department has no employees, so it can be removed safely.</p>
+        }
+        else
+        {
+            <div class="alert alert-warning">
+                @Model.Name still has @Model.EmployeeCount employee(s). Move or remove them before deleting the department.
+            </div>
+        }
+        <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-flex gap-2">
+            <button type="submit" class="btn btn-danger" disabled="@(!canDelete)">Delete department</button>
+            <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>

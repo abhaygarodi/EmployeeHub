@@ -1,0 +1,21 @@
+# Build output
+bin/
+obj/
+publish/
+
+# IDE / user-specific files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Local SQLite database created on first run
+*.db
+*.db-shm
+*.db-wal
+
+# Test results and coverage
+TestResults/
+coverage*/
+*.trx

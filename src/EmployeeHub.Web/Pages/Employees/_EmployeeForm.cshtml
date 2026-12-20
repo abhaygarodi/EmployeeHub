@@ -1,0 +1,51 @@
+@model EmployeeInput
+@* Rendered with <partial for="Input">, so every field name is prefixed with "Input.". *@
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="FirstName" class="form-label"></label>
+        <input asp-for="FirstName" class="form-control" autocomplete="off" />
+        <span asp-validation-for="FirstName" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="LastName" class="form-label"></label>
+        <input asp-for="LastName" class="form-control" autocomplete="off" />
+        <span asp-validation-for="LastName" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" autocomplete="off" />
+        <span asp-validation-for="Email" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="JobTitle" class="form-label"></label>
+        <input asp-for="JobTitle" class="form-control" />
+        <span asp-validation-for="JobTitle" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="DepartmentId" class="form-label"></label>
+        <select asp-for="DepartmentId" asp-items="(SelectList)ViewData[EmployeeHub.Web.Pages.Employees.EmployeeFormSupport.DepartmentsKey]!" class="form-select">
+            <option value="">Select a department…</option>
+        </select>
+        <span asp-validation-for="DepartmentId" class="text-danger small"></span>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="Salary" class="form-label">Annual salary</label>
+        <input asp-for="Salary" type="number" min="10000" step="any" class="form-control"
+               value="@(Model.Salary == 0 ? string.Empty : Model.Salary.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture))" />
+        <span asp-validation-for="Salary" class="text-danger small"></span>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="HireDate" class="form-label"></label>
+        <input asp-for="HireDate" type="date" max="@DateTime.UtcNow.ToString("yyyy-MM-dd")" class="form-control" />
+        <span asp-validation-for="HireDate" class="text-danger small"></span>
+    </div>
+    <div class="col-12">
+        <div class="form-check form-switch">
+            <input asp-for="IsActive" class="form-check-input" role="switch" />
+            <label asp-for="IsActive" class="form-check-label">Currently employed</label>
+        </div>
+    </div>
+</div>

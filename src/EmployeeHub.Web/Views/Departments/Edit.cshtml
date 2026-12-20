@@ -1,0 +1,35 @@
+@model DepartmentInput
+@{
+    var id = ViewContext.RouteData.Values["id"];
+    ViewData["Title"] = $"Edit {Model.Name}";
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-action="Index">Departments</a></li>
+        <li class="breadcrumb-item"><a asp-action="Details" asp-route-id="@id">@Model.Name</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Edit</li>
+    </ol>
+</nav>
+
+<div class="row">
+    <div class="col-lg-7">
+        <div class="card">
+            <div class="card-body">
+                <h1 class="h4 mb-4">Edit department</h1>
+                @* The id comes from the URL (/Departments/Edit/5), so the form posts back to the same route. *@
+                <form asp-action="Edit" asp-route-id="@id" method="post">
+                    <partial name="_DepartmentForm" model="Model" />
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Save changes</button>
+                        <a asp-action="Details" asp-route-id="@id" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

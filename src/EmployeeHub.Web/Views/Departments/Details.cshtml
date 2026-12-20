@@ -1,0 +1,83 @@
+@model DepartmentDetailsViewModel
+@{
+    var department = Model.Department;
+    ViewData["Title"] = department.Name;
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-action="Index">Departments</a></li>
+        <li class="breadcrumb-item active" aria-current="page">@department.Name</li>
+    </ol>
+</nav>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+            <div>
+                <h1 class="h3 mb-1">@department.Name</h1>
+                <p class="text-muted mb-0">@(department.Description ?? "No description.")</p>
+            </div>
+            <div class="d-flex gap-2">
+                <a asp-action="Edit" asp-route-id="@department.Id" class="btn btn-primary">Edit</a>
+                <a asp-action="Delete" asp-route-id="@department.Id" class="btn btn-outline-danger">Delete</a>
+            </div>
+        </div>
+        <div class="row g-3 mt-1">
+            <div class="col-6 col-md-3">
+                <div class="kpi-label">Employees</div>
+                <div class="kpi-value">@department.EmployeeCount</div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="kpi-label">Average salary</div>
+                <div class="kpi-value">@(department.AverageSalary?.ToString("N0") ?? "—")</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header bg-white fw-semibold d-flex justify-content-between">
+        <span>People in @department.Name</span>
+        @if (Model.TotalEmployees > 0)
+        {
+            <a class="small fw-normal" asp-page="/Employees/Index" asp-route-departmentId="@department.Id">Open in employee list</a>
+        }
+    </div>
+    @if (Model.Employees.Count == 0)
+    {
+        <div class="card-body text-muted">Nobody works here yet.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr><th>Name</th><th>Job title</th><th class="text-end">Salary</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var employee in Model.Employees)
+                    {
+                        <tr>
+                            <td><a asp-page="/Employees/Details" asp-route-id="@employee.Id">@employee.FullName</a></td>
+                            <td>@employee.JobTitle</td>
+                            <td class="text-end">@employee.Salary.ToString("N0")</td>
+                            <td>
+                                <span class="badge @(employee.IsActive ? "text-bg-success" : "text-bg-secondary")">
+                                    @(employee.IsActive ? "Active" : "Inactive")
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        @if (Model.HasMoreEmployees)
+        {
+            <div class="card-footer bg-white small text-muted">
+                Showing @Model.Employees.Count of @Model.TotalEmployees.
+                <a asp-page="/Employees/Index" asp-route-departmentId="@department.Id">See everyone</a>
+            </div>
+        }
+    }
+</div>

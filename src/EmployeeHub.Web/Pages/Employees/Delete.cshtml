@@ -1,0 +1,28 @@
+@page "{id:int}"
+@model EmployeeHub.Web.Pages.Employees.DeleteModel
+@{
+    var employee = Model.Employee;
+    ViewData["Title"] = $"Delete {employee.FullName}";
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-page="Index">Employees</a></li>
+        <li class="breadcrumb-item"><a asp-page="Details" asp-route-id="@employee.Id">@employee.FullName</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Delete</li>
+    </ol>
+</nav>
+
+<div class="card border-danger">
+    <div class="card-body">
+        <h1 class="h4">Delete @employee.FullName?</h1>
+        <p class="text-muted">
+            @employee.JobTitle in @employee.DepartmentName, hired @employee.HireDate.ToString("dd MMM yyyy").
+            This removes the record permanently.
+        </p>
+        <form method="post" class="d-flex gap-2">
+            <button type="submit" class="btn btn-danger">Delete employee</button>
+            <a asp-page="Details" asp-route-id="@employee.Id" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>

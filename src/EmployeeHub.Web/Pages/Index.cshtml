@@ -1,0 +1,85 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+        <h1 class="h3 mb-0">Dashboard</h1>
+        <p class="text-muted mb-0">Live figures, calculated in the database with EF Core LINQ queries.</p>
+    </div>
+    <a class="btn btn-primary" asp-page="/Employees/Create">Add employee</a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="card kpi h-100">
+            <div class="card-body">
+                <div class="kpi-label">Employees</div>
+                <div class="kpi-value">@Model.Stats.TotalEmployees</div>
+                <div class="text-muted small">@Model.Stats.ActiveEmployees active</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card kpi h-100">
+            <div class="card-body">
+                <div class="kpi-label">Departments</div>
+                <div class="kpi-value">@Model.Stats.DepartmentCount</div>
+                <div class="text-muted small"><a asp-controller="Departments" asp-action="Index">Manage</a></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card kpi h-100">
+            <div class="card-body">
+                <div class="kpi-label">Average salary</div>
+                <div class="kpi-value">@Model.Stats.AverageSalary.ToString("N0")</div>
+                <div class="text-muted small">Active employees, per year</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card kpi h-100">
+            <div class="card-body">
+                <div class="kpi-label">New hires</div>
+                <div class="kpi-value">@Model.Stats.NewHiresLast90Days</div>
+                <div class="text-muted small">In the last 90 days</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-5">
+        @* View component shared with the MVC Departments/Index view. *@
+        <vc:department-headcount />
+    </div>
+    <div class="col-lg-7">
+        <div class="card h-100">
+            <div class="card-header bg-white fw-semibold d-flex justify-content-between">
+                <span>Most recent hires</span>
+                <a class="small fw-normal" asp-page="/Employees/Index" asp-route-sort="hireDate_desc">See all</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr><th>Name</th><th>Role</th><th>Department</th><th class="text-end">Hired</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var employee in Model.Stats.RecentHires)
+                        {
+                            <tr>
+                                <td><a asp-page="/Employees/Details" asp-route-id="@employee.Id">@employee.FullName</a></td>
+                                <td>@employee.JobTitle</td>
+                                <td>@employee.DepartmentName</td>
+                                <td class="text-end text-nowrap">@employee.HireDate.ToString("dd MMM yyyy")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

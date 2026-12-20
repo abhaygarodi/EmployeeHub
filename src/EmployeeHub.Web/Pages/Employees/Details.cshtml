@@ -1,0 +1,54 @@
+@page "{id:int}"
+@model EmployeeHub.Web.Pages.Employees.DetailsModel
+@{
+    var employee = Model.Employee;
+    ViewData["Title"] = employee.FullName;
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-page="Index">Employees</a></li>
+        <li class="breadcrumb-item active" aria-current="page">@employee.FullName</li>
+    </ol>
+</nav>
+
+<div class="card">
+    <div class="card-body">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-4">
+            <div>
+                <h1 class="h3 mb-1">@employee.FullName</h1>
+                <div class="text-muted">@employee.JobTitle &middot; @employee.DepartmentName</div>
+            </div>
+            @if (employee.IsActive)
+            {
+                <span class="badge text-bg-success fs-6">Active</span>
+            }
+            else
+            {
+                <span class="badge text-bg-secondary fs-6">Inactive</span>
+            }
+        </div>
+
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Email</dt>
+            <dd class="col-sm-9"><a href="mailto:@employee.Email">@employee.Email</a></dd>
+
+            <dt class="col-sm-3">Department</dt>
+            <dd class="col-sm-9"><a asp-page="Index" asp-route-departmentId="@employee.DepartmentId">@employee.DepartmentName</a></dd>
+
+            <dt class="col-sm-3">Annual salary</dt>
+            <dd class="col-sm-9">@employee.Salary.ToString("N0")</dd>
+
+            <dt class="col-sm-3">Hire date</dt>
+            <dd class="col-sm-9">@employee.HireDate.ToString("dd MMMM yyyy")</dd>
+
+            <dt class="col-sm-3">Employee ID</dt>
+            <dd class="col-sm-9">#@employee.Id &middot; <a href="/api/employees/@employee.Id" class="small">view as JSON</a></dd>
+        </dl>
+    </div>
+    <div class="card-footer bg-white d-flex gap-2">
+        <a asp-page="Edit" asp-route-id="@employee.Id" class="btn btn-primary">Edit</a>
+        <a asp-page="Delete" asp-route-id="@employee.Id" class="btn btn-outline-danger">Delete</a>
+        <a asp-page="Index" class="btn btn-link ms-auto">Back to list</a>
+    </div>
+</div>
